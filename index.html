@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar Tracker Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Seminar Participation System</h1>
+    </header>
+
+    <div class="container">
+        <section class="card">
+            <h2>Admin: Create Seminar</h2>
+            <input type="text" id="seminarTitle" placeholder="Seminar Title">
+            <input type="text" id="speakerName" placeholder="Speaker Name">
+            <button onclick="generateQR()">Generate Seminar QR</button>
+            <div id="qrcode"></div>
+        </section>
+
+        <section class="card">
+            <h2>Student: Check-In</h2>
+            <input type="text" id="studentName" placeholder="Enter Full Name">
+            <input type="text" id="matricNum" placeholder="Enter Matric Number (e.g. 2024/001)">
+
+            <button class="btn-scan" onclick="simulateScan()">Scan QR Code</button>
+
+            <div id="attendanceLog">
+                <h3>Attendance Log</h3>
+                <ul id="logList"></ul>
+            </div>
+        </section>
+
+        <button id="downloadBtn" onclick="downloadReport()" style="background-color: #27ae60; margin-top: 10px;">
+            Download Attendance Report
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
